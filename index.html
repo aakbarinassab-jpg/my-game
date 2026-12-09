@@ -782,7 +782,7 @@ let WLG='fa';try{WLG=localStorage.getItem('zvwebLg')||'fa'}catch(e){}
 let S=null,FVI=0,LTKEY='zvlt';
 const fvSvg=k=>(D.SVG[k]||'<svg viewBox="0 0 120 120"></svg>').replace(/fv\d+_/g,'fv'+(++FVI)+'_');
 const wCap=k=>D.CAP[k]||k;
-const ltUso=k=>{const lg=WLG=='es'?'en':WLG,u=((D.USO||{})[lg]||{})[k];return u?`<div class="lfuso" dir="${lg=='fa'?'rtl':'ltr'}"><b>💬 ${lg=='fa'?'کاربرد':'Uso'}</b> ${ltEsc(u)}</div>`:''};
+const ltUso=k=>{const lg=WLG=='es'?'en':WLG,u=((D.USO||{})[lg]||{})[k];return u?`<div class="lfuso" dir="${lg=='fa'?'rtl':'ltr'}"><b>💬 ${lg=='fa'?'کاربرد':'Uso'}</b> ${fb(u)}</div>`:''};
 const wTr=k=>(D.TR[WLG]||{})[k]||'';
 function show(id){document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id==id));scrollTo(0,0)}
 function re(e,c){if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c)}
@@ -886,7 +886,7 @@ $('#ltqt').innerHTML=ltTrack(B);$('#ltqb').textContent=`Caja ${B} · ${LTB[B].n}
 const t=wTr(k),rtl=WLG=='fa'||WLG=='ar',ex=(typeof WEXS!='undefined'&&WEXS[k])||[];
 const card=$('#lfc');card.className='lfc in';card.style.setProperty('--c',LTB[B].c);
 card.innerHTML=`<div class="lfi"><div class="lff lfront"><span class="lftag">${WI[x].n}</span><div class="lfw">${wCap(k)}</div><div class="lfq">¿Qué significa?</div><div class="lfhint">Piénsalo y toca «Respuesta»</div></div>
-<div class="lff lback"><div class="lfart">${fvSvg(k)}</div><div class="lfw2">${wCap(k)}</div>${t?`<div class="lftr" dir="${rtl?'rtl':'ltr'}">${ltEsc(t)}</div>`:`<div class="lftr">${ltEsc(WI[x].q)}</div>`}
+<div class="lff lback"><div class="lfart">${fvSvg(k)}</div><div class="lfw2">${wCap(k)}</div>${t?`<div class="lftr" dir="${rtl?'rtl':'ltr'}">${rtl?fb(t):ltEsc(t)}</div>`:`<div class="lftr">${ltEsc(WI[x].q)}</div>`}
 ${ltUso(k)}<div class="lfex">${ex.map((e,i)=>`<p data-s="${encodeURIComponent(e)}"><i>${i+1}</i><span>${ltHi(e,k)}</span></p>`).join('')}</div></div></div>`;
 $('#lfa').className='lfa q';void card.offsetWidth;card.classList.remove('in')}
 function ltFlip(){if(!LQ||LQ.flip)return;LQ.flip=1;$('#lfc').classList.add('fl');$('#lfa').className='lfa a';sfx('hit')}
@@ -1005,11 +1005,19 @@ $('#wik').onclick=()=>wOrbit();
 let GP=null,GL=null,GS=0,GQ=null;
 const GDONE=(()=>{try{return JSON.parse(localStorage.getItem('zvgr')||'{}')}catch(e){return{}}})();
 const gHl=s=>esc(s).replace(/\*([^*]+)\*/g,'<b class="hl">$1</b>');
-const gBidi=s=>esc(s).replace(/[A-Za-zÁÉÍÓÚáéíóúñÑ¡¿+][A-Za-zÁÉÍÓÚáéíóúñÑ0-9 .,¡!¿?\/+()'-]*[A-Za-zÁÉÍÓÚáéíóúñÑ0-9.!?)]|[A-Za-z]/g,m=>`<bdi dir="ltr" class="es">${m}</bdi>`);
+const FBR=/[(¿¡+\-]*[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ0-9 .,;:¡!¿?\/+()=…\-–]*/g;
+function fb(s){s=String(s==null?'':s).replace(/[‎‏]/g,'');let o='',i=0;for(const m of s.matchAll(FBR)){let t=m[0],st=m.index;
+ const trim=()=>{t=t.replace(/[\s.,;:\-–]+$/,'')};trim();
+ for(let k=0;k<3;k++){const op=(t.match(/\(/g)||[]).length,cl=(t.match(/\)/g)||[]).length;
+  if(cl>op&&t.endsWith(')')){t=t.slice(0,-1);trim()}else if(op>cl&&t.startsWith('(')){t=t.slice(1);st++}else break}
+ if(!/[A-Za-zÀ-ÿ]/.test(t))continue;
+ o+=esc(s.slice(i,st))+`<bdi dir="ltr" class="es">${esc(t)}</bdi>`;i=st+t.length}
+ return o+esc(s.slice(i))}
+const gBidi=fb;
 const gFa=s=>`<p class="gfa" dir="rtl">${gBidi(s)}</p>`;
 function sayT(t){try{t=String(t).replace(/[*✓✗—]/g,' ').replace(/\s+/g,' ').trim();if(!t||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=VES?VES.lang:'es-ES';if(VES)u.voice=VES;u.rate=.88;speechSynthesis.speak(u)}catch(e){}}
 function gWords(s,d0){let i=0;return s.split(/(\*[^*]+\*)/).filter(Boolean).map(seg=>{const h=seg[0]=='*',t=h?seg.slice(1,-1):seg;return t.split(/(\s+)/).map(w=>/^\s+$/.test(w)||!w?w:`<span class="gw${h?' hl':''}" style="--d:${(d0+0.09*i++).toFixed(2)}s">${esc(w)}</span>`).join('')}).join('')}
-function gEx(ex,d0){const n=ex.es.split(/\s+/).length;return `<div class="gex a" style="--d:${d0}s"><button class="gspk" data-say="${esc(ex.es)}">🔊</button><div class="ges">${gWords(ex.es,d0+.2)}</div><div class="gefa a" dir="rtl" style="--d:${(d0+.4+n*.09).toFixed(2)}s">${esc(ex.fa)}</div></div>`}
+function gEx(ex,d0){const n=ex.es.split(/\s+/).length;return `<div class="gex a" style="--d:${d0}s"><button class="gspk" data-say="${esc(ex.es)}">🔊</button><div class="ges">${gWords(ex.es,d0+.2)}</div><div class="gefa a" dir="rtl" style="--d:${(d0+.4+n*.09).toFixed(2)}s">${fb(ex.fa)}</div></div>`}
 const GCOL={o:'#ff9a3a',b:'#4aa8ff',g:'#3ac878',p:'#c86af0'};
 function gTL(st){const W=320;let g='';
  if(st.mode=='int')g=`<rect class="tlbar" x="40" y="44" width="230" height="16" rx="8" fill="url(#tlg)"/><path class="tlfade" d="M270 52h34" stroke="#ffb46a" stroke-width="16" stroke-dasharray="4 6" opacity=".5"/><g transform="translate(190 52)"><g class="tlpop" style="--d:1.5s"><circle r="20" fill="#ffd84a" opacity=".25"/><path d="M4 -22L-8 2H2L-4 22L10 -4H0Z" fill="#ffd84a" stroke="#c8841a" stroke-width="1.5"/></g></g><text class="tlt" style="--d:.9s" x="100" y="34">${esc(st.la)}</text><text class="tlt" style="--d:1.7s" x="190" y="92" text-anchor="middle" fill="#ffd84a">${esc(st.lb)}</text>`;
@@ -1018,13 +1026,13 @@ function gTL(st){const W=320;let g='';
  return `<svg class="gtl a" viewBox="0 0 ${W} 100"><defs><linearGradient id="tlg"><stop offset="0" stop-color="#ffd84a"/><stop offset="1" stop-color="#ff7a4a"/></linearGradient></defs><path class="tlax" d="M14 52H306" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-linecap="round"/><path d="M306 52l-8 -5v10z" fill="rgba(255,255,255,.55)"/><text x="16" y="76" class="tlt" style="--d:.2s" fill="#bcd">pasado</text><text x="304" y="76" class="tlt" style="--d:.2s" text-anchor="end" fill="#bcd">ahora</text>${g}</svg>`}
 function gStep(st,L){const k=st.k;
  if(k=='intro')return `<div class="gint"><div class="gbig a" style="--d:.1s;--c:${L.c}">${L.ic}</div><h2 class="a" style="--d:.4s">${gHl(st.h)}</h2>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:.8s"')}<div class="gtap a" style="--d:1.6s">Toca «Siguiente» para empezar ›</div></div>`;
- if(k=='rule'){const c=GCOL[st.c]||L.c,f=st.f.split('|');return `<div class="gtag a" style="--d:0s;--c:${c}">${esc(st.h)}</div><div class="gform">${f.map((x,i)=>`<span class="chip a${x[0]=='+'?' plus':''}" style="--d:${(.25+i*.28).toFixed(2)}s;--c:${c}">${esc(x)}</span>`).join('')}</div><p class="gfa a" dir="rtl" style="--d:${(.4+f.length*.28).toFixed(2)}s">${esc(st.fa)}</p>${gEx(st.ex,.8+f.length*.28)}`}
- if(k=='vs')return `<h3 class="gh a">${gHl(st.h)}</h3><div class="gvs">${[st.a,st.b].map((s,i)=>`<div class="gvc ${i?'r':'l'}" style="--d:${.3+i*.9}s"><span class="gvt">${esc(s.tag)}</span><div class="ges">${gWords(s.es,.6+i*.9)}</div><div class="gefa" dir="rtl">${esc(s.fa)}</div><button class="gspk" data-say="${esc(s.es)}">🔊</button></div>`).join('<div class="gvsx a" style="--d:.9s">VS</div>')}</div>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:2.2s"')}`;
+ if(k=='rule'){const c=GCOL[st.c]||L.c,f=st.f.split('|');return `<div class="gtag a" style="--d:0s;--c:${c}">${esc(st.h)}</div><div class="gform">${f.map((x,i)=>`<span class="chip a${x[0]=='+'?' plus':''}" style="--d:${(.25+i*.28).toFixed(2)}s;--c:${c}">${esc(x)}</span>`).join('')}</div><p class="gfa a" dir="rtl" style="--d:${(.4+f.length*.28).toFixed(2)}s">${fb(st.fa)}</p>${gEx(st.ex,.8+f.length*.28)}`}
+ if(k=='vs')return `<h3 class="gh a">${gHl(st.h)}</h3><div class="gvs">${[st.a,st.b].map((s,i)=>`<div class="gvc ${i?'r':'l'}" style="--d:${.3+i*.9}s"><span class="gvt">${esc(s.tag)}</span><div class="ges">${gWords(s.es,.6+i*.9)}</div><div class="gefa" dir="rtl">${fb(s.fa)}</div><button class="gspk" data-say="${esc(s.es)}">🔊</button></div>`).join('<div class="gvsx a" style="--d:.9s">VS</div>')}</div>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:2.2s"')}`;
  if(k=='conj')return `<h3 class="gh a">${gHl(st.h)}</h3><div class="gcj">${st.rows.map((r,i)=>`<div class="gcr a" style="--d:${(.25+i*.22).toFixed(2)}s"><span class="gcl">${esc(r[0])}</span><span class="gcf" data-say="${esc(r[1]+r[2])}"><span>${esc(r[1])}</span><b style="--d:${(.55+i*.22).toFixed(2)}s">${esc(r[2])}</b></span></div>`).join('')}</div>${gFa(st.fa).replace('class="gfa"',`class="gfa a" style="--d:${(.5+st.rows.length*.22).toFixed(2)}s"`)}`;
  if(k=='tl')return `<h3 class="gh a">${gHl(st.h)}</h3>${gTL(st)}${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:1.7s"')}${gEx(st.ex,2)}`;
- if(k=='grid')return `<h3 class="gh a">${gHl(st.h)}</h3><div class="ggr">${st.cells.map((c,i)=>`<div class="ggc a${c.d?' dd':''}" style="--d:${(.3+i*.35).toFixed(2)}s" data-say="${esc(c.es)}"><b>${gHl(c.es)}</b><small dir="rtl">${esc(c.fa)}</small></div>`).join('')}</div>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:2s"')}`;
+ if(k=='grid')return `<h3 class="gh a">${gHl(st.h)}</h3><div class="ggr">${st.cells.map((c,i)=>`<div class="ggc a${c.d?' dd':''}" style="--d:${(.3+i*.35).toFixed(2)}s" data-say="${esc(c.es)}"><b>${gHl(c.es)}</b><small dir="rtl">${fb(c.fa)}</small></div>`).join('')}</div>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:2s"')}`;
  if(k=='tip')return `<div class="gtip a"><span class="gbulb">💡</span><b>${gHl(st.h)}</b></div>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:.4s"')}${st.ex.map((e,i)=>gEx(e,.9+i*1.4)).join('')}`;
- if(k=='scale')return `<h3 class="gh a">${gHl(st.h)}</h3>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:.2s"')}<div class="gsc">${st.items.map((it,i)=>`<div class="gsi a" style="--d:${(.4+i*.25).toFixed(2)}s;--h:${i*24}" data-say="Se me da ${esc(it[0])}"><b>${esc(it[0])}</b><small dir="rtl">${esc(it[1])}</small></div>`).join('')}</div><div class="gsbar a" style="--d:.3s"></div>`;
+ if(k=='scale')return `<h3 class="gh a">${gHl(st.h)}</h3>${gFa(st.fa).replace('class="gfa"','class="gfa a" style="--d:.2s"')}<div class="gsc">${st.items.map((it,i)=>`<div class="gsi a" style="--d:${(.4+i*.25).toFixed(2)}s;--h:${i*24}" data-say="Se me da ${esc(it[0])}"><b>${esc(it[0])}</b><small dir="rtl">${fb(it[1])}</small></div>`).join('')}</div><div class="gsbar a" style="--d:.3s"></div>`;
  if(k=='quiz')return `<div class="gtag a" style="--c:#ffd84a;color:#3a2400">🎯 Practica</div><div class="gqq a" style="--d:.2s">${esc(st.q).replace('___','<span class="gbl">___</span>')}</div><div class="gqo">${st.o.map((o,i)=>`<button class="gqb a" data-i="${i}" style="--d:${(.4+i*.15).toFixed(2)}s">${esc(o)}</button>`).join('')}</div><div class="gqr" dir="rtl"></div>`;
  return ''}
 function gRender(){const L=GL,st=L.steps[GS],n=L.steps.length;
@@ -1108,11 +1116,11 @@ function wStart(pk,il){const P=WPL[pk];
 function wNext(){if(!WQ.q.length){wEnd();return}const k=WQ.q[0],I=WI[WQ.il.find(x=>WI[x].w.includes(k))||ltIsl(k)];WQ.cur=k;WQ.lock=0;
  const o=shuf([k,...shuf(I.w.filter(w=>w!=k)).slice(0,3)]),done=WQ.n-WQ.q.length;
  $('#wqc').textContent=`${done}/${WQ.n}`;$('#wqf i').style.width=done/WQ.n*100+'%';
- {const t=wTr(k)||(D.TR.en||{})[k]||'',rt=/[\u0600-\u06ff]/.test(t);$('#wqq').innerHTML=I.tr?`¿Cómo se dice?<span class="wqt" dir="${rt?'rtl':'ltr'}">${esc(t)}</span>`:esc(I.q)}$('#wqi').innerHTML=fvSvg(k);$('#wqr').innerHTML='&nbsp;';
+ {const t=wTr(k)||(D.TR.en||{})[k]||'',rt=/[\u0600-\u06ff]/.test(t);$('#wqq').innerHTML=I.tr?`¿Cómo se dice?<span class="wqt" dir="${rt?'rtl':'ltr'}">${rt?fb(t):esc(t)}</span>`:esc(I.q)}$('#wqi').innerHTML=fvSvg(k);$('#wqr').innerHTML='&nbsp;';
  $('#wqo').innerHTML=o.map(w=>`<button class="wo" data-w="${esc(w)}">${esc(wCap(w))}</button>`).join('')}
 function wPick(b){if(!WQ||WQ.lock)return;WQ.lock=1;const k=WQ.cur,good=b.dataset.w==k;say(k);
  document.querySelectorAll('#wqo .wo').forEach(e=>{e.disabled=true;if(e.dataset.w==k)e.classList.add('good')});
- const rtl=WLG=='fa'||WLG=='ar';$('#wqr').innerHTML=esc(wCap(k))+(wTr(k)?` · <span class="tr" dir="${rtl?'rtl':'ltr'}">${esc(wTr(k))}</span>`:'');
+ const rtl=WLG=='fa'||WLG=='ar';$('#wqr').innerHTML=esc(wCap(k))+(wTr(k)?` · <span class="tr" dir="${rtl?'rtl':'ltr'}">${rtl?fb(wTr(k)):esc(wTr(k))}</span>`:'');
  if(good){sfx('win');WQ.ok++;WLN.add(k);wlSave();if(ltAbsorb(k))$('#wqr').insertAdjacentHTML('beforeend',' <i class="ltin">☀️ +1</i>')}
  else{sfx('bite');b.classList.add('bad');if(ltMiss(k))$('#wqr').insertAdjacentHTML('beforeend',' <i class="ltdn">↺ Primer día</i>')}
  WQ.q.shift();const q=WQ;setTimeout(()=>{if(WQ===q)wNext()},good?900:1500)}
@@ -1127,7 +1135,7 @@ $('#ltad').onclick=()=>{ltAll().forEach(k=>{const e=LT[k];if(e.b>=2&&e.b<=5&&e.d
 document.addEventListener('click',e=>{const p=e.target.closest('.lfex p');if(!p)return;e.stopPropagation();
  let n=p.nextElementSibling;if(n&&n.classList.contains('lxt')){n.classList.toggle('on');return}
  const sx=decodeURIComponent(p.dataset.s||''),lg=WLG=='es'?'en':WLG,t=(D.EXT[lg]||{})[sx]||(D.EXT.en||{})[sx]||'—';
- n=document.createElement('div');n.className='lxt';n.dir=lg=='fa'?'rtl':'ltr';n.innerHTML=`<div>${esc(t)}</div>`;p.after(n);n.offsetHeight;n.classList.add('on');sfx('hit')},true);
+ n=document.createElement('div');n.className='lxt';n.dir=lg=='fa'?'rtl':'ltr';n.innerHTML=`<div>${lg=='fa'?fb(t):esc(t)}</div>`;p.after(n);n.offsetHeight;n.classList.add('on');sfx('hit')},true);
 {const fs=()=>{if(LQ&&LQ.flip&&LQ.saidK!==LQ.cur){LQ.saidK=LQ.cur;say(LQ.cur)}};$('#lfr').addEventListener('click',fs);$('#lfc').addEventListener('click',fs)}
 $('#rst').onclick=e=>{const bt=e.currentTarget;if(!bt.dataset.c){bt.dataset.c=1;bt.textContent='¿Seguro? Toca otra vez';bt.classList.add('warn');clearTimeout(bt._t);bt._t=setTimeout(()=>{delete bt.dataset.c;bt.textContent='Vaciar las cajas';bt.classList.remove('warn')},3500);return}clearTimeout(bt._t);delete bt.dataset.c;bt.textContent='Vaciar las cajas';bt.classList.remove('warn');const old=JSON.stringify(LT,(k,v)=>v===Infinity?1e15:v);for(const k in LT)delete LT[k];ltSave();wOrbit();
  const t=document.createElement('div');t.className='lttoast';t.style.position='fixed';t.innerHTML='<span>Cajas vacías</span><button>Deshacer</button>';document.body.append(t);
