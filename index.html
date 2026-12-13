@@ -726,7 +726,11 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 .lpbi{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .4s}
 .lpp.on .lpbi{visibility:visible;transition:none}
 .lpp.on .lpbi{padding-bottom:10px}
-.lpg{margin:2px 10px 8px;padding:8px 0;border-radius:12px;background:rgba(0,0,0,.2);border-inline-start:3px solid var(--sc)}
+.lpg{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:calc(100% - 20px);margin:2px 10px 8px;padding:10px 12px;min-height:56px;border-radius:14px;cursor:pointer;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 16%,rgba(0,0,0,.25)),rgba(0,0,0,.2));border:1px solid color-mix(in srgb,var(--sc) 35%,transparent);border-inline-start:4px solid var(--sc);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.lpg:active{transform:scale(.98)}
+.lpgi{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:17px;flex:none;background:color-mix(in srgb,var(--sc) 30%,transparent)}
+.lpgt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.lpgt b{font-size:14.5px;color:#fff}.lpgt small{font-size:11.5px;color:#ffe8c8;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpg em{font-style:normal;font-weight:900;font-size:18px;color:var(--sc)}.lpg>i{font-style:normal;font-size:24px;line-height:1;color:#ffe8c8;opacity:.6}
 .lpgh{display:flex;align-items:center;gap:6px;padding:0 10px 7px;font-size:12.5px;color:#ffe8c8}.lpgh b{flex:1;font-weight:700}.lpgh em{font-style:normal;font-weight:900;font-size:14px;color:var(--sc)}
 .lpg .ltch{padding:0 8px}
 .lpp .lpgo{margin:4px 10px 0;width:calc(100% - 20px)}
@@ -735,6 +739,35 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 .lpm i s{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--pa),var(--pc) 40%,var(--pb) 75%,var(--pd))}
 .lpm i.more{padding:1px 6px}
 @media (prefers-reduced-motion:reduce){.lpp,.lpp.on .lpo{animation:none}.lpb{transition:none}}
+
+/* section window (bottom sheet) */
+#lpsh{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,4,2,0);pointer-events:none;transition:background .3s}
+#lpsh.on{background:rgba(10,4,2,.62);pointer-events:auto;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#lpsh:empty{display:none}
+.lpsp{position:relative;width:min(100%,520px);max-height:86dvh;display:flex;flex-direction:column;border-radius:24px 24px 0 0;padding:8px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#c8a0ff) 22%,#2a1208),#1a0a05 60%);border:1px solid color-mix(in srgb,var(--pc,#c8a0ff) 50%,transparent);border-bottom:0;box-shadow:0 -12px 40px rgba(0,0,0,.55);transform:translateY(100%);transition:transform .38s cubic-bezier(.25,1.2,.4,1)}
+#lpsh.on .lpsp{transform:none}
+.lpsg{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:0 auto 8px}
+.lpshd{display:flex;align-items:center;gap:12px;padding:4px 16px 10px}
+.lpst2{flex:1;min-width:0;display:flex;flex-direction:column}.lpst2 small{font-size:12px;color:#ffe8c8;opacity:.75}.lpst2 b{font-size:19px;color:#fff;font-family:var(--fd)}
+.lpsx{border:0;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:15px;cursor:pointer;flex:none}
+.lpsbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 16px 10px}
+.lpsa{display:inline-flex;align-items:center;gap:8px;border:1px solid color-mix(in srgb,var(--sc) 60%,transparent);background:color-mix(in srgb,var(--sc) 18%,transparent);color:#fff;font:inherit;font-weight:800;font-size:13.5px;border-radius:999px;padding:7px 14px 7px 8px;cursor:pointer}
+.lpsn{font-size:12.5px;color:#ffe8c8;opacity:.8}
+.lpsl{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 12px 8px;display:flex;flex-direction:column;gap:6px}
+.lpsr{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.08);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s,transform .12s}
+.lpsr:active{transform:scale(.985)}
+.lpsr.sel{background:color-mix(in srgb,#ff5a4a 18%,transparent);border-color:#ff7a6a}
+.lpsr svg{flex:none;border-radius:8px;background:rgba(255,255,255,.9)}
+.lpsw{flex:1;min-width:0;display:flex;flex-direction:column}.lpsw b{font-size:15px;color:#fff}.lpsw small{font-size:11px;color:#ffe8c8;opacity:.7}
+.lpck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.lpck::after{content:'';width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.lpsr.sel .lpck,.lpck.all{background:#ff5a4a;border-color:#ff5a4a}.lpsr.sel .lpck::after,.lpck.all::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.lpck.some{background:color-mix(in srgb,#ff5a4a 50%,transparent);border-color:#ff5a4a}.lpck.some::after{width:10px;height:0;border-width:0 0 3px 0;transform:none}
+.lpsf{padding:10px 16px 0;border-top:1px solid rgba(255,255,255,.08)}
+.lpsd{width:100%;min-height:50px;border:0;border-radius:14px;font:inherit;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(#ff6a5a,#d8342a);box-shadow:0 4px 0 #8a1a12;cursor:pointer;transition:opacity .2s,filter .2s}
+.lpsd:active{translate:0 3px;box-shadow:0 1px 0 #8a1a12}
+.lpsd:disabled{background:rgba(255,255,255,.1);box-shadow:none;color:rgba(255,255,255,.55);cursor:default}
+body.lpnos{overflow:hidden}
 </style></head><body>
 <div class="app">
 
@@ -936,9 +969,9 @@ function ltEnd(){const q=LQ;LQ=null;$('#ltq').classList.remove('on');sfx('horn')
 ovShow('📦 Repaso terminado',`<div class="lend"><div><b>${q.up}</b><small>subieron de caja</small></div><div><b>${q.down}</b><small>volvieron a «Primer día»</small></div>${q.stars?`<div><b>⭐ ${q.stars}</b><small>para siempre</small></div>`:''}</div>${(()=>{const nx=ltAll().filter(k=>LT[k].b>=2&&LT[k].b<=5&&LT[k].d>Date.now()).map(k=>LT[k].d).sort((a,b)=>a-b)[0];return nx?`<p>🔔 La próxima caja se abre en <b>${ltIn2(nx)}</b>. ¡Vuelve entonces!</p>`:''})()}`,'Continuar',()=>ltRender())}
 
 /* ---------- eventos ---------- */
-$('#ltk').onclick=()=>{LQ=null;$('#ltq').classList.remove('on');wOrbit()};
+$('#ltk').onclick=()=>{lpClose();LQ=null;$('#ltq').classList.remove('on');wOrbit()};
 $('#ltqk').onclick=()=>{LQ=null;$('#ltq').classList.remove('on');ltRender()};
-$('#ltgo').onclick=()=>ltStart(0);
+$('#ltgo').onclick=()=>{lpClose();ltStart(0)};
 $('#lfr').onclick=ltFlip;$('#lfc').onclick=()=>{if(LQ&&!LQ.flip)ltFlip()};
 $('#lfy').onclick=()=>ltAnswer(true);$('#lfn').onclick=()=>ltAnswer(false);
 $('#ltl').onclick=e=>{
@@ -1125,15 +1158,42 @@ const lpSty=pk=>{const C=lpCol(pk);return `--pa:${C[0]};--pc:${C[1]};--pb:${C[2]
 window.ltPlMini=ks=>{if(!ks.length)return '';const by={};ks.forEach(k=>{const p=ltPlOf(k)||'?';by[p]=(by[p]||0)+1});const o=lpAll(by);
  const sh=o.slice(0,6);return `<span class="lpm">${sh.map(p=>`<i style="${lpSty(p)}" title="${esc(WPL[p]?WPL[p].t:'')}"><s></s>${by[p]}</i>`).join('')}${o.length>6?`<i class="more">+${o.length-6}</i>`:''}</span>`};
 window.ltPlBody=(b,ks)=>{const by={},now=Date.now();ks.forEach(k=>{const p=ltPlOf(k)||'?';(by[p]=by[p]||[]).push(k)});const o=lpAll(by);const one=o.length==1;
- const head=`<p class="lbh1">${o.length>1?'🪐 Toca un planeta para ver sus palabras.':''}${b==1?' Toca ✕ para quitar una palabra.':''}</p>`;
+ const head=`<p class="lbh1">${o.length>1?'🪐 Toca un planeta y luego una sección para ver sus palabras.':'Toca una sección para ver sus palabras.'}</p>`;
  return head+`<div class="lpl">`+o.map((p,i)=>{const sk=by[p],P=WPL[p],nm=P?P.t:'Otras',due=b==1?sk.length:b==6?0:sk.filter(k=>LT[k].d<=now).length,id=b+'|'+p,open=one||LPO.has(id);
   const cats=[],cm={};sk.sort((a,c)=>LT[a].d-LT[c].d).forEach(k=>{const c=P?lpCat(p,k):{id:'?',n:'Otras',ic:'🏝️',c:'#c8a0ff'};if(!cm[c.id]){cm[c.id]={...c,k:[]};cats.push(cm[c.id])}cm[c.id].k.push(k)});
   if(P&&P.grp){const ord=[...Object.keys(P.grp),...P.isl];cats.sort((a,c)=>ord.indexOf(a.id)-ord.indexOf(c.id))}
   let st='';if(b>=2&&b<=5)st=due?`<i class="lpst ok">🔓 ${due} para hoy</i>`:`<i class="lpst">🔒 ${ltIn2(Math.min(...sk.map(k=>LT[k].d)))}</i>`;
   return `<section class="lpp${open?' on':''}${due&&b>1?' due':''}" style="${lpSty(p)};--i:${i}"><button class="lph" data-id="${id}" aria-expanded="${open}"><span class="lpo"><span class="lpr"></span></span><span class="lpt"><b>${esc(nm)}</b><span class="lpc">${cats.filter(c=>c.pl!==false).map(c=>`<i style="--sc:${c.c}">${c.ic} ${c.k.length}</i>`).join('')}${st}</span></span><em>${sk.length}</em><i class="lpv">▾</i></button>
-<div class="lpb"><div class="lpbi">${cats.map(c=>`<div class="lpg" style="--sc:${c.c}"><div class="lpgh"><span>${c.ic}</span><b>${esc(c.n)}</b><em>${c.k.length}</em></div><div class="ltch">${c.k.map(k=>ltChip(k,b)).join('')}</div></div>`).join('')}${due?`<button class="lbgo lpgo" data-b="${b}" data-sec="p:${p}">▶ Repasar ${esc(nm)} <span>${Math.min(due,20)}</span></button>`:''}</div></div></section>`}).join('')+`</div>`};
+<div class="lpb"><div class="lpbi">${cats.map(c=>`<button class="lpg" data-b="${b}" data-p="${p}" data-c="${esc(c.id)}" style="--sc:${c.c}"><span class="lpgi">${c.ic}</span><span class="lpgt"><b>${esc(c.n)}</b><small>${c.k.slice(0,3).map(k=>esc(wCap(k))).join(' · ')}${c.k.length>3?' …':''}</small></span><em>${c.k.length}</em><i>›</i></button>`).join('')}${due?`<button class="lbgo lpgo" data-b="${b}" data-sec="p:${p}">▶ Repasar ${esc(nm)} <span>${Math.min(due,20)}</span></button>`:''}</div></div></section>`}).join('')+`</div>`};
 $('#ltl').addEventListener('click',e=>{const h=e.target.closest('.lph');if(!h)return;const s=h.parentElement,on=!s.classList.contains('on');s.classList.toggle('on',on);h.setAttribute('aria-expanded',on);on?LPO.add(h.dataset.id):LPO.delete(h.dataset.id);sfx('hit');
  if(on)setTimeout(()=>{const r=s.getBoundingClientRect();if(r.bottom>innerHeight)s.scrollIntoView({behavior:'smooth',block:r.height>innerHeight*.8?'start':'nearest'})},380)});
+
+/* section window: list words, select one / all, remove from the box */
+const lpCatId=(p,k)=>WPL[p]?lpCat(p,k).id:'?';
+let LSH=null;
+function lpSheet(b,p,c){const ks=ltIn(b).filter(k=>(ltPlOf(k)||'?')==p&&lpCatId(p,k)==c).sort((x,y)=>LT[x].d-LT[y].d);if(!ks.length){lpClose();return}
+ const P=WPL[p],cat=P?lpCat(p,ks[0]):{n:'Otras',ic:'🏝️',c:'#c8a0ff'};LSH={b,p,c,ks,sel:LSH&&LSH.b==b&&LSH.p==p&&LSH.c==c?new Set([...LSH.sel].filter(k=>ks.includes(k))):new Set()};
+ let w=$('#lpsh');if(!w){w=document.createElement('div');w.id='lpsh';$('#lt').append(w);
+  w.onclick=ev=>{if(ev.target===w||ev.target.closest('.lpsx')){lpClose();return}
+   const row=ev.target.closest('.lpsr');if(row){const k=row.dataset.k;LSH.sel.has(k)?LSH.sel.delete(k):LSH.sel.add(k);row.classList.toggle('sel');sfx('hit');lpSync();return}
+   if(ev.target.closest('.lpsa')){const all=LSH.sel.size==LSH.ks.length;LSH.sel=all?new Set():new Set(LSH.ks);w.querySelectorAll('.lpsr').forEach(r=>r.classList.toggle('sel',!all));sfx('hit');lpSync();return}
+   if(ev.target.closest('.lpsd')){lpDel();return}}}
+ const now=Date.now();
+ w.innerHTML=`<div class="lpsp" role="dialog" aria-modal="true" style="${P?lpSty(p):''};--sc:${cat.c}"><div class="lpsg"></div>
+<div class="lpshd"><span class="lpo"><span class="lpr"></span></span><span class="lpst2"><small>${esc(P?P.t:'Otras')} · Caja ${b<6?b:'⭐'}</small><b>${cat.ic} ${esc(cat.n)}</b></span><button class="lpsx" aria-label="Cerrar">✕</button></div>
+<div class="lpsbar"><button class="lpsa"></button><span class="lpsn"></span></div>
+<div class="lpsl">${ks.map(k=>{const wait=b>=2&&b<=5&&LT[k].d>now;return `<button class="lpsr${LSH.sel.has(k)?' sel':''}" data-k="${k}"><span class="lpck"></span>${fvSvg(k).replace('<svg','<svg width="30" height="30"')}<span class="lpsw"><b>${wCap(k)}</b>${wait?`<small>🔒 ${ltIn2(LT[k].d)}</small>`:''}</span></button>`}).join('')}</div>
+<div class="lpsf"><button class="lpsd">🗑️ Quitar de la caja</button></div></div>`;
+ lpSync();requestAnimationFrame(()=>w.classList.add('on'));document.body.classList.add('lpnos')}
+function lpSync(){const w=$('#lpsh');if(!w||!LSH)return;const n=LSH.sel.size,N=LSH.ks.length;
+ w.querySelector('.lpsa').innerHTML=`<span class="lpck${n==N?' all':n?' some':''}"></span>${n==N?'Quitar selección':'Seleccionar todo'}`;
+ w.querySelector('.lpsn').textContent=n?`${n} de ${N} seleccionadas`:`${N} palabras`;
+ const d=w.querySelector('.lpsd');d.disabled=!n;d.innerHTML=n?`🗑️ Quitar ${n==N?'todas':n} de la caja`:'Elige palabras para quitar'}
+function lpClose(){const w=$('#lpsh');LSH=null;document.body.classList.remove('lpnos');if(w){w.classList.remove('on');setTimeout(()=>{if(!LSH)w.innerHTML=''},300)}}
+function lpDel(){if(!LSH||!LSH.sel.size)return;const ks=[...LSH.sel],old={};ks.forEach(k=>{old[k]=LT[k];delete LT[k]});const {b,p,c}=LSH;
+ sfx('bite');ltSave();lpClose();ltRender();ltToast(ks.length==1?`«${wCap(ks[0])}» eliminada`:`${ks.length} palabras eliminadas`,()=>{Object.assign(LT,old);ltSave();ltRender()})}
+$('#ltl').addEventListener('click',e=>{const g=e.target.closest('.lpg');if(!g)return;sfx('hit');LSH=null;lpSheet(+g.dataset.b,g.dataset.p,g.dataset.c)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&LSH)lpClose()});
 window.zvReload=()=>{try{WLN.clear();JSON.parse(localStorage.getItem('zvwebLn')||'[]').forEach(k=>WLN.add(k))}catch(e){}
  try{const g=JSON.parse(localStorage.getItem('zvgr')||'{}');for(const k in GDONE)delete GDONE[k];Object.assign(GDONE,g)}catch(e){}
  ltUse(GAL);if(!Object.keys(WPL).length)return;const on=document.querySelector('.sec.on'),id=on&&on.id;
