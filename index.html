@@ -700,6 +700,41 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 #globes .hg[data-g="2"]{grid-column:1/3!important;grid-row:2!important}
 #globes .hs{width:min(40vw,27dvh,240px)!important}
 .osv{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#fff;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.08));box-shadow:0 4px 12px rgba(0,0,0,.3)}
+
+/* planet accordion inside Leitner boxes */
+.lpl{display:flex;flex-direction:column;gap:8px;padding:0 10px}
+.lpp{border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--pc) 20%,rgba(24,10,6,.7)),rgba(0,0,0,.28) 70%);border:1px solid color-mix(in srgb,var(--pc) 40%,transparent);transition:border-color .3s,box-shadow .3s;animation:lpIn .45s cubic-bezier(.3,1.3,.5,1) backwards;animation-delay:calc(var(--i)*.06s)}
+@keyframes lpIn{from{opacity:0;transform:translateY(10px) scale(.97)}}
+.lpp.on{border-color:color-mix(in srgb,var(--pc) 85%,#fff);box-shadow:0 0 0 1px color-mix(in srgb,var(--pc) 40%,transparent),0 10px 26px rgba(0,0,0,.35),0 0 22px color-mix(in srgb,var(--pc) 25%,transparent)}
+.lph{all:unset;box-sizing:border-box;width:100%;min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lph:active{background:rgba(255,255,255,.05)}
+.lpo{position:relative;flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--pa),var(--pc) 35%,var(--pb) 72%,var(--pd));box-shadow:inset -5px -6px 9px rgba(0,0,0,.35),0 0 12px color-mix(in srgb,var(--pc) 55%,transparent);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.lpr{position:absolute;left:-8px;right:-8px;top:50%;height:12px;margin-top:-6px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pa) 75%,transparent);border-top-color:transparent;transform:rotate(-16deg)}
+.lpp.on .lpo{transform:scale(1.1) rotate(-8deg);animation:lpBob 3s ease-in-out .5s infinite}
+@keyframes lpBob{50%{translate:0 -2px}}
+.lpp.due .lpo::after{content:'';position:absolute;right:-1px;top:-1px;width:10px;height:10px;border-radius:50%;background:#ff7a3a;box-shadow:0 0 0 2px #2a1208,0 0 8px #ff7a3a}
+.lpt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.lpt b{font-size:15.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lpc{display:flex;flex-wrap:wrap;gap:4px}
+.lpc i{font-style:normal;font-size:11px;font-weight:800;line-height:1.5;padding:0 7px;border-radius:999px;color:#fff;background:color-mix(in srgb,var(--sc) 22%,transparent);border:1px solid color-mix(in srgb,var(--sc) 65%,transparent);white-space:nowrap}
+.lpc .lpst{--sc:#ffe8c8;color:#ffe8c8;opacity:.85}.lpc .lpst.ok{--sc:#ff9a4a;color:#fff;opacity:1}
+.lph em{font-style:normal;font-family:var(--fd);font-size:21px;color:#fff;text-shadow:0 0 10px color-mix(in srgb,var(--pc) 80%,transparent);min-width:24px;text-align:right}
+.lpv{font-style:normal;color:#ffe8c8;opacity:.75;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.08);transition:transform .35s,background .3s;flex:none}
+.lpp.on .lpv{transform:rotate(180deg);background:color-mix(in srgb,var(--pc) 45%,transparent)}
+.lpb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,1,.4,1)}
+.lpp.on .lpb{grid-template-rows:1fr}
+.lpbi{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .4s}
+.lpp.on .lpbi{visibility:visible;transition:none}
+.lpp.on .lpbi{padding-bottom:10px}
+.lpg{margin:2px 10px 8px;padding:8px 0;border-radius:12px;background:rgba(0,0,0,.2);border-inline-start:3px solid var(--sc)}
+.lpgh{display:flex;align-items:center;gap:6px;padding:0 10px 7px;font-size:12.5px;color:#ffe8c8}.lpgh b{flex:1;font-weight:700}.lpgh em{font-style:normal;font-weight:900;font-size:14px;color:var(--sc)}
+.lpg .ltch{padding:0 8px}
+.lpp .lpgo{margin:4px 10px 0;width:calc(100% - 20px)}
+.lpm{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.lpm i{display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:11px;font-weight:800;color:#fff;padding:1px 6px 1px 2px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.lpm i s{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--pa),var(--pc) 40%,var(--pb) 75%,var(--pd))}
+.lpm i.more{padding:1px 6px}
+@media (prefers-reduced-motion:reduce){.lpp,.lpp.on .lpo{animation:none}.lpb{transition:none}}
 </style></head><body>
 <div class="app">
 
@@ -848,7 +883,7 @@ function ltBoxIcon(b,open){const c=LTB[b].c;
  return `<span class="lbi ${open?'op':'cl'}" style="--c:${c}"><span class="lbbody"></span><span class="lblid"></span>${b==1?'<span class="lbsprout">🌱</span>':open?'<span class="lbspark">✨</span>':'<span class="lblock">🔒</span>'}</span>`}
 function ltChip(k,b){const due=b>=2&&b<=5&&LT[k].d<=Date.now(),wait=b>=2&&b<=5&&!due;
  return `<span class="ltw${due?' due':''}" data-k="${k}">${fvSvg(k).replace('<svg','<svg width="26" height="26"')}<span class="ltwn">${wCap(k)}${wait?`<small>🔒 ${ltIn2(LT[k].d)}</small>`:''}</span>${b==1?`<button class="ltx" data-k="${k}" aria-label="Eliminar">✕</button>`:''}</span>`}
-function ltBoxBody(b){const ks=ltIn(b);if(window.ltSecBody&&ltSecs().length>1)return ltSecBody(b,ks);if(!ks.length)return `<p class="lbe">${b==1?'Acierta palabras en los planetas y aparecerán aquí.':b==6?'Aquí brillarán las palabras que domines para siempre.':'Caja vacía.'}</p>`;
+function ltBoxBody(b){const ks=ltIn(b);if(ks.length&&window.ltPlBody)return ltPlBody(b,ks);if(!ks.length)return `<p class="lbe">${b==1?'Acierta palabras en los planetas y aparecerán aquí.':b==6?'Aquí brillarán las palabras que domines para siempre.':'Caja vacía.'}</p>`;
  if(b==6){const g={};ks.forEach(k=>{const x=ltIsl(k);(g[x]=g[x]||[]).push(k)});
   return Object.keys(g).map(x=>`<details class="lbg"><summary><span>${WI[x].n}</span><em>${g[x].length}</em><i>▾</i></summary><div class="ltch">${g[x].map(k=>ltChip(k,6)).join('')}</div></details>`).join('')}
  const due=ks.filter(k=>LT[k].d<=Date.now()).length;
@@ -861,7 +896,7 @@ function ltBoxes(){return [1,2,3,4,5,6].map((b,i)=>{const ks=ltIn(b),B=LTB[b],du
  else if(due)st=`🔓 ¡Abierta! ${due} para repasar`;
  else if(ks.length){const nx=Math.min(...ks.map(k=>LT[k].d));st=`🔒 Se abre en ${ltIn2(nx)}`}else st=B.s;
  return `<div class="lbx${open&&ks.length?' lbon':''}${LTO==b?' lbopen':''}" data-b="${b}" style="--c:${B.c};--i:${i}">
-<button class="lbhd" data-b="${b}" aria-expanded="${LTO==b}">${ltBoxIcon(b,open)}<span class="lbt"><b>${b<6?b+' · ':''}${B.n}</b><small>${st}</small>${window.ltSecMini?ltSecMini(ks):''}</span><em>${ks.length}</em><i class="lbc">▾</i></button>
+<button class="lbhd" data-b="${b}" aria-expanded="${LTO==b}">${ltBoxIcon(b,open)}<span class="lbt"><b>${b<6?b+' · ':''}${B.n}</b><small>${st}</small>${window.ltPlMini?ltPlMini(ks):''}</span><em>${ks.length}</em><i class="lbc">▾</i></button>
 <div class="lbb"><div class="lbbi">${ltBoxBody(b)}</div></div></div>`}).join('')}
 function ltRender(){const all=ltAll(),due=ltDue(),st=ltIn(6);
 $('#ltc').textContent=`⭐ ${st.length}`;$('#lts').innerHTML=ltSun();
@@ -874,7 +909,7 @@ let LTO=1,LQ=null;
 function ltOpen(){S=null;show('lt');document.body.classList.remove('wd');LQ=null;$('#ltq').classList.remove('on');ltRender();sfx('win')}
 
 /* ---------- repaso con tarjetas ---------- */
-function ltStart(box,sec){let q;if(box){q=ltIn(box).filter(k=>(box==1||LT[k].d<=Date.now())&&(!sec||ltSecOf(k)==sec));q=ltShuf(q)}else q=ltDue();q=q.slice(0,20);if(!q.length)return;
+function ltStart(box,sec){let q;if(box){q=ltIn(box).filter(k=>(box==1||LT[k].d<=Date.now())&&(!sec||(sec.startsWith('p:')?ltPlOf(k)==sec.slice(2):ltSecOf(k)==sec)));q=ltShuf(q)}else q=ltDue();q=q.slice(0,20);if(!q.length)return;
 LQ={q,n:q.length,i:0,up:0,down:0,stars:0,box};$('#ltq').classList.add('on');ltNext()}
 function ltTrack(b){return [1,2,3,4,5,6].map(x=>`<i class="${x==b?'on':''}${x<b?' ok':''}" style="--c:${LTB[x].c}">${x<6?x:'⭐'}</i>`).join('<b></b>')}
 const ltEsc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -1076,6 +1111,29 @@ window.ltSecMini=ks=>{const S=ltSecs();if(S.length<2)return '';return `<span cla
 window.ltSecBody=(b,ks)=>{const S=ltSecs();const head=b==1&&ks.length?`<p class="lbh1">Toca ✕ para quitar una palabra de la caja.</p>`:'';
  return head+S.map(s=>{const sk=ks.filter(k=>ltSecOf(k)==s.id),due=b==1?sk.length:b==6?0:sk.filter(k=>LT[k].d<=Date.now()).length;
   return `<div class="lsec${sk.length?'':' z'}" style="--sc:${SECC[s.n]||'#c8a0ff'}"><div class="lsh"><span class="lsi">${SECIC[s.n]||'🪐'}</span><b>${esc(s.n)}</b><em>${sk.length}</em></div>${sk.length?`<div class="ltch">${sk.sort((a,c)=>LT[a].d-LT[c].d).map(k=>ltChip(k,b)).join('')}</div>`:`<p class="lse">${b==6?'Todavía nada para siempre.':'Sin palabras en esta sección.'}</p>`}${due?`<button class="lbgo" data-b="${b}" data-sec="${esc(s.id)}">▶ Repasar ${esc(s.n)} <span>${Math.min(due,20)}</span></button>`:''}</div>`}).join('')};
+
+/* Leitner boxes grouped by planet (accordion per planet; categories inside) */
+let LPK=null,LPM={},LPC={};const LPO=new Set();
+const lpFresh=()=>{const key=GAL+'|'+Object.keys(WPL).length+'|'+Object.keys(WI).length;if(LPK!==key){LPK=key;LPM={};LPC={}}};
+window.ltPlOf=k=>{lpFresh();if(k in LPM)return LPM[k];const x=ltIsl(k);let r='';const ks=[...gKeys(GAL),...Object.keys(WPL)];for(const pk of ks)if(WPL[pk].isl.includes(x)){r=pk;break}return LPM[k]=r};
+const lpCol=pk=>{if(LPC[pk])return LPC[pk];const m=[...((WPL[pk]||{}).art||'').matchAll(/stop-color="([^"]+)"/g)].map(x=>x[1]);return LPC[pk]=m.length>=4?m.slice(0,4):['#fff0d8','#c8a0ff','#7a5ad8','#2a1a4a']};
+const lpOrder=()=>{const ks=gKeys(GAL);return ks.every(k=>/\d+\s*$/.test(WPL[k].t))?[...ks].sort((a,c)=>WPL[a].t.localeCompare(WPL[c].t,'es',{numeric:true})):ks};
+const lpAll=by=>{const o=lpOrder().filter(p=>by[p]);Object.keys(by).forEach(p=>{if(!o.includes(p)&&p!='?')o.push(p)});if(by['?'])o.push('?');return o};
+const lpCat=(pk,k)=>{const x=ltIsl(k),P=WPL[pk],G=P&&P.grp||{};for(const g in G)if(G[g].includes(x))return {id:g,n:g,ic:SECIC[g]||'🪐',c:SECC[g]||'#c8a0ff'};
+ const I=WI[x]||{n:'Otras'};return {id:x,n:I.n,ic:SECIC[I.n]||I.ic||'🏝️',c:SECC[I.n]||lpCol(pk)[2],pl:!!(SECIC[I.n]||I.ic)}};
+const lpSty=pk=>{const C=lpCol(pk);return `--pa:${C[0]};--pc:${C[1]};--pb:${C[2]};--pd:${C[3]}`};
+window.ltPlMini=ks=>{if(!ks.length)return '';const by={};ks.forEach(k=>{const p=ltPlOf(k)||'?';by[p]=(by[p]||0)+1});const o=lpAll(by);
+ const sh=o.slice(0,6);return `<span class="lpm">${sh.map(p=>`<i style="${lpSty(p)}" title="${esc(WPL[p]?WPL[p].t:'')}"><s></s>${by[p]}</i>`).join('')}${o.length>6?`<i class="more">+${o.length-6}</i>`:''}</span>`};
+window.ltPlBody=(b,ks)=>{const by={},now=Date.now();ks.forEach(k=>{const p=ltPlOf(k)||'?';(by[p]=by[p]||[]).push(k)});const o=lpAll(by);const one=o.length==1;
+ const head=`<p class="lbh1">${o.length>1?'🪐 Toca un planeta para ver sus palabras.':''}${b==1?' Toca ✕ para quitar una palabra.':''}</p>`;
+ return head+`<div class="lpl">`+o.map((p,i)=>{const sk=by[p],P=WPL[p],nm=P?P.t:'Otras',due=b==1?sk.length:b==6?0:sk.filter(k=>LT[k].d<=now).length,id=b+'|'+p,open=one||LPO.has(id);
+  const cats=[],cm={};sk.sort((a,c)=>LT[a].d-LT[c].d).forEach(k=>{const c=P?lpCat(p,k):{id:'?',n:'Otras',ic:'🏝️',c:'#c8a0ff'};if(!cm[c.id]){cm[c.id]={...c,k:[]};cats.push(cm[c.id])}cm[c.id].k.push(k)});
+  if(P&&P.grp){const ord=[...Object.keys(P.grp),...P.isl];cats.sort((a,c)=>ord.indexOf(a.id)-ord.indexOf(c.id))}
+  let st='';if(b>=2&&b<=5)st=due?`<i class="lpst ok">🔓 ${due} para hoy</i>`:`<i class="lpst">🔒 ${ltIn2(Math.min(...sk.map(k=>LT[k].d)))}</i>`;
+  return `<section class="lpp${open?' on':''}${due&&b>1?' due':''}" style="${lpSty(p)};--i:${i}"><button class="lph" data-id="${id}" aria-expanded="${open}"><span class="lpo"><span class="lpr"></span></span><span class="lpt"><b>${esc(nm)}</b><span class="lpc">${cats.filter(c=>c.pl!==false).map(c=>`<i style="--sc:${c.c}">${c.ic} ${c.k.length}</i>`).join('')}${st}</span></span><em>${sk.length}</em><i class="lpv">▾</i></button>
+<div class="lpb"><div class="lpbi">${cats.map(c=>`<div class="lpg" style="--sc:${c.c}"><div class="lpgh"><span>${c.ic}</span><b>${esc(c.n)}</b><em>${c.k.length}</em></div><div class="ltch">${c.k.map(k=>ltChip(k,b)).join('')}</div></div>`).join('')}${due?`<button class="lbgo lpgo" data-b="${b}" data-sec="p:${p}">▶ Repasar ${esc(nm)} <span>${Math.min(due,20)}</span></button>`:''}</div></div></section>`}).join('')+`</div>`};
+$('#ltl').addEventListener('click',e=>{const h=e.target.closest('.lph');if(!h)return;const s=h.parentElement,on=!s.classList.contains('on');s.classList.toggle('on',on);h.setAttribute('aria-expanded',on);on?LPO.add(h.dataset.id):LPO.delete(h.dataset.id);sfx('hit');
+ if(on)setTimeout(()=>{const r=s.getBoundingClientRect();if(r.bottom>innerHeight)s.scrollIntoView({behavior:'smooth',block:r.height>innerHeight*.8?'start':'nearest'})},380)});
 window.zvReload=()=>{try{WLN.clear();JSON.parse(localStorage.getItem('zvwebLn')||'[]').forEach(k=>WLN.add(k))}catch(e){}
  try{const g=JSON.parse(localStorage.getItem('zvgr')||'{}');for(const k in GDONE)delete GDONE[k];Object.assign(GDONE,g)}catch(e){}
  ltUse(GAL);if(!Object.keys(WPL).length)return;const on=document.querySelector('.sec.on'),id=on&&on.id;
