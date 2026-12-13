@@ -768,6 +768,20 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 .lpsd:active{translate:0 3px;box-shadow:0 1px 0 #8a1a12}
 .lpsd:disabled{background:rgba(255,255,255,.1);box-shadow:none;color:rgba(255,255,255,.55);cursor:default}
 body.lpnos{overflow:hidden}
+
+/* section row: main part = review, arrow part = word window */
+.lpg{display:flex;align-items:stretch;width:calc(100% - 20px);margin:2px 10px 8px;padding:0;min-height:60px;overflow:hidden;cursor:default}
+.lpg:active{transform:none}
+.lpgm{all:unset;box-sizing:border-box;flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.lpgm:active{background:rgba(255,255,255,.07)}
+.lpgi{position:relative}.lpgi s{position:absolute;right:-4px;bottom:-4px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:8px;text-decoration:none;color:#3a1a00;background:linear-gradient(#ffe07a,#ffa82a);box-shadow:0 0 0 2px #2a1208}
+.lpgt small u{text-decoration:none;font-weight:800;color:#ffd27a;opacity:1}
+.lpg.lk .lpgt small u{color:#ffe8c8}
+.lpgx{all:unset;box-sizing:border-box;flex:none;min-width:66px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 10px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:color-mix(in srgb,var(--sc) 32%,rgba(0,0,0,.25));border-inline-start:1px solid color-mix(in srgb,var(--sc) 55%,transparent);transition:background .15s}
+.lpgx:active{background:color-mix(in srgb,var(--sc) 50%,transparent)}
+.lpgx em{font-style:normal;font-weight:900;font-size:18px;color:#fff}.lpgx i{font-style:normal;font-size:24px;line-height:1;color:#fff;opacity:.9}
+.lpg.shk{animation:lpShk .4s}
+@keyframes lpShk{20%,60%{translate:-5px 0}40%,80%{translate:5px 0}}
 </style></head><body>
 <div class="app">
 
@@ -942,7 +956,7 @@ let LTO=1,LQ=null;
 function ltOpen(){S=null;show('lt');document.body.classList.remove('wd');LQ=null;$('#ltq').classList.remove('on');ltRender();sfx('win')}
 
 /* ---------- repaso con tarjetas ---------- */
-function ltStart(box,sec){let q;if(box){q=ltIn(box).filter(k=>(box==1||LT[k].d<=Date.now())&&(!sec||(sec.startsWith('p:')?ltPlOf(k)==sec.slice(2):ltSecOf(k)==sec)));q=ltShuf(q)}else q=ltDue();q=q.slice(0,20);if(!q.length)return;
+function ltStart(box,sec){let q;if(box){q=ltIn(box).filter(k=>(box==1||LT[k].d<=Date.now())&&(!sec||(sec.startsWith('c:')?(()=>{const i=sec.indexOf('|'),p=sec.slice(2,i);return (ltPlOf(k)||'?')==p&&lpCatId(p,k)==sec.slice(i+1)})():sec.startsWith('p:')?ltPlOf(k)==sec.slice(2):ltSecOf(k)==sec)));q=ltShuf(q)}else q=ltDue();q=q.slice(0,20);if(!q.length)return;
 LQ={q,n:q.length,i:0,up:0,down:0,stars:0,box};$('#ltq').classList.add('on');ltNext()}
 function ltTrack(b){return [1,2,3,4,5,6].map(x=>`<i class="${x==b?'on':''}${x<b?' ok':''}" style="--c:${LTB[x].c}">${x<6?x:'⭐'}</i>`).join('<b></b>')}
 const ltEsc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -982,8 +996,8 @@ $('#ltl').onclick=e=>{
   document.querySelectorAll('.lbx.lbopen').forEach(d=>{d.classList.remove('lbopen');d.querySelector('.lbhd').setAttribute('aria-expanded','false')});
   if(!was){bx.classList.add('lbopen');hd.setAttribute('aria-expanded','true');LTO=b}else LTO=0;sfx('hit');
   if(!was&&bx.querySelector('.lbi.cl'))re(bx.querySelector('.lblock'),'lbsh');return}};
-function ltToast(msg,undo){document.querySelectorAll('.lttoast').forEach(t=>t.remove());const t=document.createElement('div');t.className='lttoast';t.innerHTML=`<span>${ltEsc(msg)}</span><button>Deshacer</button>`;
- $('#lt').append(t);const tm=setTimeout(()=>t.remove(),4000);t.querySelector('button').onclick=()=>{clearTimeout(tm);t.remove();undo()}}
+function ltToast(msg,undo){document.querySelectorAll('.lttoast').forEach(t=>t.remove());const t=document.createElement('div');t.className='lttoast';t.innerHTML=`<span>${ltEsc(msg)}</span>${undo?'<button>Deshacer</button>':''}`;
+ $('#lt').append(t);const tm=setTimeout(()=>t.remove(),4000);if(undo)t.querySelector('button').onclick=()=>{clearTimeout(tm);t.remove();undo()}}
 $('#lts').onclick=e=>{const g=e.target.closest('[data-b]');if(!g)return;const b=+g.dataset.b;LTO=b;ltRender();const r=document.querySelector(`.lbx[data-b="${b}"]`);if(r)r.scrollIntoView({behavior:'smooth',block:'center'});sfx('hit')};
 setInterval(()=>{if($('#lt').classList.contains('on')&&!LQ){ltRender()}},60000);
 ltNotify();
@@ -1158,18 +1172,18 @@ const lpSty=pk=>{const C=lpCol(pk);return `--pa:${C[0]};--pc:${C[1]};--pb:${C[2]
 window.ltPlMini=ks=>{if(!ks.length)return '';const by={};ks.forEach(k=>{const p=ltPlOf(k)||'?';by[p]=(by[p]||0)+1});const o=lpAll(by);
  const sh=o.slice(0,6);return `<span class="lpm">${sh.map(p=>`<i style="${lpSty(p)}" title="${esc(WPL[p]?WPL[p].t:'')}"><s></s>${by[p]}</i>`).join('')}${o.length>6?`<i class="more">+${o.length-6}</i>`:''}</span>`};
 window.ltPlBody=(b,ks)=>{const by={},now=Date.now();ks.forEach(k=>{const p=ltPlOf(k)||'?';(by[p]=by[p]||[]).push(k)});const o=lpAll(by);const one=o.length==1;
- const head=`<p class="lbh1">${o.length>1?'🪐 Toca un planeta y luego una sección para ver sus palabras.':'Toca una sección para ver sus palabras.'}</p>`;
+ const head=`<p class="lbh1">${o.length>1?'🪐 Toca un planeta. ':''}Toca una sección para repasarla, o la flecha › para ver sus palabras.</p>`;
  return head+`<div class="lpl">`+o.map((p,i)=>{const sk=by[p],P=WPL[p],nm=P?P.t:'Otras',due=b==1?sk.length:b==6?0:sk.filter(k=>LT[k].d<=now).length,id=b+'|'+p,open=one||LPO.has(id);
   const cats=[],cm={};sk.sort((a,c)=>LT[a].d-LT[c].d).forEach(k=>{const c=P?lpCat(p,k):{id:'?',n:'Otras',ic:'🏝️',c:'#c8a0ff'};if(!cm[c.id]){cm[c.id]={...c,k:[]};cats.push(cm[c.id])}cm[c.id].k.push(k)});
   if(P&&P.grp){const ord=[...Object.keys(P.grp),...P.isl];cats.sort((a,c)=>ord.indexOf(a.id)-ord.indexOf(c.id))}
   let st='';if(b>=2&&b<=5)st=due?`<i class="lpst ok">🔓 ${due} para hoy</i>`:`<i class="lpst">🔒 ${ltIn2(Math.min(...sk.map(k=>LT[k].d)))}</i>`;
   return `<section class="lpp${open?' on':''}${due&&b>1?' due':''}" style="${lpSty(p)};--i:${i}"><button class="lph" data-id="${id}" aria-expanded="${open}"><span class="lpo"><span class="lpr"></span></span><span class="lpt"><b>${esc(nm)}</b><span class="lpc">${cats.filter(c=>c.pl!==false).map(c=>`<i style="--sc:${c.c}">${c.ic} ${c.k.length}</i>`).join('')}${st}</span></span><em>${sk.length}</em><i class="lpv">▾</i></button>
-<div class="lpb"><div class="lpbi">${cats.map(c=>`<button class="lpg" data-b="${b}" data-p="${p}" data-c="${esc(c.id)}" style="--sc:${c.c}"><span class="lpgi">${c.ic}</span><span class="lpgt"><b>${esc(c.n)}</b><small>${c.k.slice(0,3).map(k=>esc(wCap(k))).join(' · ')}${c.k.length>3?' …':''}</small></span><em>${c.k.length}</em><i>›</i></button>`).join('')}${due?`<button class="lbgo lpgo" data-b="${b}" data-sec="p:${p}">▶ Repasar ${esc(nm)} <span>${Math.min(due,20)}</span></button>`:''}</div></div></section>`}).join('')+`</div>`};
+<div class="lpb"><div class="lpbi">${cats.map(c=>{const cd=b==1?c.k.length:b==6?0:c.k.filter(k=>LT[k].d<=now).length,lk=b>=2&&b<=5&&!cd?ltIn2(Math.min(...c.k.map(k=>LT[k].d))):'';return `<div class="lpg${cd?'':' lk'}" style="--sc:${c.c}"><button class="lpgm" data-b="${b}" data-p="${p}" data-c="${esc(c.id)}" data-n="${esc(c.n)}" data-lk="${lk}"><span class="lpgi">${c.ic}${cd?'<s>▶</s>':''}</span><span class="lpgt"><b>${esc(c.n)}</b><small>${cd?`<u>Repasar ${Math.min(cd,20)}</u> · `:lk?`<u>🔒 ${lk}</u> · `:b==6?'<u>⭐</u> · ':''}${c.k.slice(0,3).map(k=>esc(wCap(k))).join(' · ')}${c.k.length>3?' …':''}</small></span></button><button class="lpgx" data-b="${b}" data-p="${p}" data-c="${esc(c.id)}" aria-label="Ver palabras"><em>${c.k.length}</em><i>›</i></button></div>`}).join('')}${due?`<button class="lbgo lpgo" data-b="${b}" data-sec="p:${p}">▶ Repasar ${esc(nm)} <span>${Math.min(due,20)}</span></button>`:''}</div></div></section>`}).join('')+`</div>`};
 $('#ltl').addEventListener('click',e=>{const h=e.target.closest('.lph');if(!h)return;const s=h.parentElement,on=!s.classList.contains('on');s.classList.toggle('on',on);h.setAttribute('aria-expanded',on);on?LPO.add(h.dataset.id):LPO.delete(h.dataset.id);sfx('hit');
  if(on)setTimeout(()=>{const r=s.getBoundingClientRect();if(r.bottom>innerHeight)s.scrollIntoView({behavior:'smooth',block:r.height>innerHeight*.8?'start':'nearest'})},380)});
 
 /* section window: list words, select one / all, remove from the box */
-const lpCatId=(p,k)=>WPL[p]?lpCat(p,k).id:'?';
+const lpCatId=window.lpCatId=(p,k)=>WPL[p]?lpCat(p,k).id:'?';
 let LSH=null;
 function lpSheet(b,p,c){const ks=ltIn(b).filter(k=>(ltPlOf(k)||'?')==p&&lpCatId(p,k)==c).sort((x,y)=>LT[x].d-LT[y].d);if(!ks.length){lpClose();return}
  const P=WPL[p],cat=P?lpCat(p,ks[0]):{n:'Otras',ic:'🏝️',c:'#c8a0ff'};LSH={b,p,c,ks,sel:LSH&&LSH.b==b&&LSH.p==p&&LSH.c==c?new Set([...LSH.sel].filter(k=>ks.includes(k))):new Set()};
@@ -1192,7 +1206,11 @@ function lpSync(){const w=$('#lpsh');if(!w||!LSH)return;const n=LSH.sel.size,N=L
 function lpClose(){const w=$('#lpsh');LSH=null;document.body.classList.remove('lpnos');if(w){w.classList.remove('on');setTimeout(()=>{if(!LSH)w.innerHTML=''},300)}}
 function lpDel(){if(!LSH||!LSH.sel.size)return;const ks=[...LSH.sel],old={};ks.forEach(k=>{old[k]=LT[k];delete LT[k]});const {b,p,c}=LSH;
  sfx('bite');ltSave();lpClose();ltRender();ltToast(ks.length==1?`«${wCap(ks[0])}» eliminada`:`${ks.length} palabras eliminadas`,()=>{Object.assign(LT,old);ltSave();ltRender()})}
-$('#ltl').addEventListener('click',e=>{const g=e.target.closest('.lpg');if(!g)return;sfx('hit');LSH=null;lpSheet(+g.dataset.b,g.dataset.p,g.dataset.c)});
+$('#ltl').addEventListener('click',e=>{const g=e.target.closest('.lpgx');if(g){sfx('hit');LSH=null;lpSheet(+g.dataset.b,g.dataset.p,g.dataset.c);return}
+ const m=e.target.closest('.lpgm');if(!m)return;const b=+m.dataset.b;
+ if(b==6){ltToast('⭐ Ya memorizadas para siempre',null);return}
+ if(m.dataset.lk){sfx('bite');const row=m.parentElement;row.classList.remove('shk');void row.offsetWidth;row.classList.add('shk');ltToast('🔒 '+m.dataset.n+' se abre en '+m.dataset.lk,null);return}
+ sfx('hit');ltStart(b,'c:'+m.dataset.p+'|'+m.dataset.c)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&LSH)lpClose()});
 window.zvReload=()=>{try{WLN.clear();JSON.parse(localStorage.getItem('zvwebLn')||'[]').forEach(k=>WLN.add(k))}catch(e){}
  try{const g=JSON.parse(localStorage.getItem('zvgr')||'{}');for(const k in GDONE)delete GDONE[k];Object.assign(GDONE,g)}catch(e){}
